@@ -1,0 +1,81 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Photogram</title><link rel=manifest href=/manifest.json><meta name=theme-color content="#102343">
+<link rel=stylesheet href=/assets/base.css>
+<link rel=stylesheet href=/assets/page.css>
+<button id=sbo class=sbo aria-label="Show menu">&#9776;</button><aside class=side><button id=sbx class=sbx aria-label="Hide menu">&#10094;</button><div class=brand><div class=logo></div><div><strong>Photogram</strong><span>MEDIA LIBRARY</span></div></div>
+<nav><a data-v=feed class=on><i>&#9733;</i>Feed</a><a data-v=lib data-k=all class=dk><i>&#9638;</i>Library</a><a data-v=lib data-k=video><i>&#9654;</i>Video</a><a data-v=lib data-k=audio><i>&#9835;</i>Music</a><a data-v=lib data-k=image><i>&#9635;</i>Photos</a><a data-v=lib data-k=series><i>&#9776;</i>Series</a><a data-v=up><i>&#8679;</i>Upload</a><a data-v=speed><i>&#9889;</i>Speed</a>__ADMINNAV__</nav>
+<form class=profile method=post action=/logout><input type=hidden name=csrf value="__CSRF__"><span style="display:flex;gap:10px;align-items:center"><span class=av>__INIT__</span>__NAME__</span><button>Log out</button></form></aside>
+<main>
+<section id=feed class="view on"><h1>Feed</h1>
+<div class=stories id=stories></div>
+<div class="card comp"><div class=cr><span class=pav id=cav>__INIT__</span><textarea id=cap maxlength=2200 rows=2 placeholder="Share a photo, clip or song..."></textarea></div>
+<div class=cprev id=cprev></div>
+<div class=cbar><label class="btn alt addf">+ Photos, video or music<input type=file id=cfiles multiple hidden accept="video/*,audio/*,image/*"></label><span class=note id=cst></span><button class=btn id=cpost>Post</button></div></div>
+<div class="note offl" id=offl style="display:none">You are offline. Showing the last saved posts.</div>
+<div id=posts></div>
+<div class=more id=pmore style="display:none"><button class="btn alt" id=morebtn>Load more</button></div></section>
+<section id=lib class=view><h1 id=ttl>Library</h1><p class=sub id=sub></p>
+<div class=metrics><div class=card><i class="ico c1">&#9654;</i><div><small>Files</small><b id=m1>0</b></div></div><div class=card><i class="ico c2">&#9635;</i><div><small>Library size</small><b id=m2>0</b></div></div><div class=card><i class="ico c3">&#9776;</i><div><small>Free on server</small><b id=m3>0</b></div></div></div>
+<div class=tools><input id=q placeholder="Search files" type=search><div class=tabs id=tabs></div><select id=sort aria-label="Sort by"><option value=name>Sort: Name<option value=new>Newest first<option value=size>Largest first</select></div>
+<div class=pgrid id=list></div></section>
+
+<section id=up class=view><h1>Upload</h1>
+<div class=tiles>
+<button class=tile data-pick=fVideo><i class="ico c1">&#9654;</i><b>Video</b><small>MP4 MOV WEBM MKV</small></button>
+<button class=tile data-pick=fMusic><i class="ico c2">&#9835;</i><b>Music</b><small>MP3 M4A WAV FLAC OGG</small></button>
+<button class=tile data-pick=fPics><i class="ico c3">&#9635;</i><b>Pictures</b><small>JPG PNG GIF WEBP</small></button>
+<button class=tile id=dirbtn><i class="ico" style="color:#e54f50;background:#ffebeb">&#9776;</i><b>Series folder</b><small>Whole show or album</small></button></div>
+<div class=drop id=drop style="padding:16px"><b style="font-size:15px">Or drop files here</b>Up to 50 GB each</div>
+<div class=card style="margin-top:14px"><label class=lbl style="font-weight:600">Series / album name (optional)<input id=sname maxlength=100 placeholder="Group the files you pick into one series" style="margin-top:6px"></label>
+<p class=note style="margin:10px 0 0">A folder becomes one series automatically (subfolders like Season 1 stay in the episode name, so they sort in order). Non-media files are skipped. If a transfer breaks, add the same file again and it resumes.</p></div>
+<p class=note id=quota style="text-align:center"></p>
+<input type=file id=files multiple hidden accept="video/*,audio/*,image/*,.mkv,.flac">
+<input type=file id=fVideo multiple hidden accept="video/*,.mkv,.mov"><input type=file id=fMusic multiple hidden accept="audio/*,.flac,.m4a">
+<input type=file id=fPics multiple hidden accept="image/*"><input type=file id=dirs hidden webkitdirectory multiple>
+<div class=opts><label>Streams at once<select id=streams><option>1<option>2<option selected>3<option>4</select></label>
+<label>Chunk size<select id=chunk><option value=4>4 MB<option value=8>8 MB<option value=16 selected>16 MB<option value=32>32 MB</select></label></div>
+<p class=note id=info style="margin:-4px 0 14px"></p>
+<div class=card><div class=grid>
+<div><span class=lbl>Speed now</span><div class=big id=spd>0 <small>MB/s</small></div><span class=lbl id=mbps>0 Mbps</span></div>
+<div><span class=lbl>Time left</span><div class=big id=eta>--</div><span class=lbl id=avg>average --</span></div>
+<div><span class=lbl>Sent</span><div class=big id=sentv>0 <small>MB</small></div><span class=lbl id=peak>peak --</span></div></div></div>
+<div class=card id=queue><div class=empty>Nothing uploading.</div></div></section>
+
+<section id=speed class=view><h1>Speed test</h1>
+<div class=card><p class=note style="margin-top:0">Measures the same path your uploads use (this device to the server, with your "Streams at once" setting). Disk write shows how fast the server can store data.</p>
+<button class=btn id=run>Run test</button> <span class=note id=st></span></div>
+<div class=grid id=res></div>
+<div class=card id=eta5 style="margin-top:16px;display:none"><b>Time to upload</b><table id=tbl></table></div>
+<div class=card><b>How to read it</b><p class=note>Upload speed is limited by the slowest of three things: the Wi-Fi link, the server's storage, and the server's CPU. If disk write is near your upload speed, storage is the limit. If disk is much faster, Wi-Fi is. When the phone uploading and the phone serving share one router, every byte crosses the air twice, so you usually get about half the link rate. 5 GHz Wi-Fi, being close to the router, USB tethering, or a cable on the laptop side all help.</p></div></section>
+<section id=adm class=view><h1>Admin</h1>
+<div class=card><b>Storage</b><p class=note id=stnote></p><div class=bar><i id=stbar></i></div>
+<div class=grid id=stgrid style="margin-top:14px"></div>
+<p style="margin:12px 0 0"><button class="btn alt" id=clrcache>Clear video conversion cache</button> <button class="btn alt" id=prune>Remove entries whose file is gone</button> <span class=note id=clrst></span></p>
+<b style="display:block;margin-top:14px">Biggest files</b><div style="overflow:auto"><table id=toptbl></table></div></div>
+<div class=card><b>Users</b><p class=note id=invtxt></p><div id=users></div></div>
+<div class=card><b>Import from folder</b><p class=note id=impnote></p>
+<label class=lbl>Saved places<select id=impsel style="margin:6px 0 10px"></select></label>
+<label class=lbl>Or another folder on the server<input id=impdir placeholder="Leave empty to use the saved place above" style="margin:6px 0 8px"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn alt" id=brwbtn>Browse...</button><button class="btn alt" id=plsave>Save this folder to my places</button><button class="btn alt del" id=plrm>Remove selected place</button></div>
+<div id=brw style="display:none;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px"><p class=note id=brwp style="margin:0 0 8px"></p>
+<div id=brwl style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div><button class=btn id=brwuse>Use this folder</button></div>
+<div class=opts><label>Mode for this scan<select id=impmode><option value="">Default</option><option value=link>Link (files stay where they are)</option><option value=move>Move (take files into the library)</option></select></label>
+<label>Series name for loose files (optional)<input id=impser placeholder="e.g. Dead Mount Death Play" style="margin-top:6px"></label></div>
+<button class=btn id=impbtn>Scan now</button> <span class=note id=impst></span></div>
+<div class=card><b>Photos</b><p class=note>Recompressing rewrites the JPEG and WEBP photos stored in the library at the quality you choose (linked files are never touched). Smaller files, slightly less detail. It also strips camera metadata such as GPS. It cannot be undone, so press Preview first.</p>
+<label class=lbl style="display:flex;gap:8px;align-items:center;margin:12px 0 6px"><input type=checkbox id=phOn style="width:auto;margin:0"> Include photos when importing folders</label>
+<label class=lbl style="display:flex;gap:8px;align-items:center;margin:6px 0 12px"><input type=checkbox id=phFs style="width:auto;margin:0"> Open photos full screen when tapped</label>
+<label class=lbl>Quality: <b id=phQv>80</b><input type=range id=phQ min=30 max=95 step=1 value=80 style="width:100%;margin:8px 0"></label>
+<label class=lbl>Shrink big photos so the longest side is at most<select id=phMax style="margin:6px 0 12px"><option value=0>Keep original size</option><option value=3840>3840 px</option><option value=2560>2560 px</option><option value=1920>1920 px</option><option value=1280>1280 px</option></select></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id=phSave>Save settings</button><button class="btn alt" id=phPrev>Preview savings</button><button class=btn id=phGo>Recompress now</button></div>
+<p class=note id=phSt style="margin:10px 0 0"></p></div>
+<div class=card><b>Activity log</b> <span class=note>(last 200)</span><div style="overflow:auto"><table id=logt></table></div></div></section>
+</main>
+<div class=sv id=sv><div class=svb id=svb></div><div class=svh><span class=pav id=sva></span><b id=svu></b><small id=svt></small><button id=svmute aria-label=Sound>&#128263;</button><button id=svx aria-label=Close>&times;</button></div>
+<div class=svm id=svm></div><div class=svz><i id=svl></i><i id=svr></i></div><div class=svf><span id=svc></span><button class=btn id=svo>View post</button></div></div>
+<div class=toast id=toast></div>
+<div class=modal id=modal><div class=mc><div class=mh><b id=mt></b><button id=shb aria-label="Post to feed" title="Post to feed" style="display:none">&#9733; Post</button><button id=fsb aria-label=Fullscreen title="Fullscreen (F)">&#9974;</button><button id=mx aria-label=Close>&times;</button></div><div id=mb></div>
+<div class=pbar id=pbar><button class="btn alt" id=pv>&#9198; Prev</button><select id=rate aria-label=Speed><option value=0.5>0.5x<option value=0.75>0.75x<option value=1 selected>1x<option value=1.25>1.25x<option value=1.5>1.5x<option value=2>2x</select><button class="btn alt" id=nx>Next &#9197;</button></div>
+<div class=pbar><span>Space play/pause &middot; Arrows seek/volume &middot; F fullscreen &middot; N / P next / prev</span></div></div></div>
+<script>const CSRF="__CSRF__",ISADM=__ISADM__;</script>
+<script src=/assets/app.js></script></html>

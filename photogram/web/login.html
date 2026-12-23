@@ -1,0 +1,13 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Sign in | Photogram</title>
+<link rel=stylesheet href=/assets/base.css>
+<link rel=stylesheet href=/assets/login.css>
+<div class=card><div class=top><div class=logo></div><div><strong>Photogram</strong><span>MEDIA LIBRARY</span></div></div>
+<h2>Sign in</h2><p>New name? Enter the invite code and choose a PIN to create your account.</p>__ERR__
+<form method=post><input type=hidden name=csrf value="__CSRF__">
+<label>Name<input name=name maxlength=24 autocomplete=username required></label>
+<label>PIN (4 to 8 digits)<span class=pw><input name=pin type=password inputmode=numeric maxlength=8 autocomplete=current-password required><button type=button class=eye aria-label="Show or hide PIN" onclick="var i=this.previousElementSibling,s=i.type==='password';i.type=s?'text':'password';this.innerHTML=s?'&#128584;':'&#128065;'">&#128065;</button></span></label>
+<label>Invite code (new accounts only)<input name=invite autocomplete=off></label>
+<button class=btn>Sign in</button></form>
+<p class=forgot>Forgot your PIN? <a onclick="document.getElementById('fh').style.display='block'">Get help</a></p>
+<div id=fh class=forgot>PINs are stored scrambled, so nobody can read yours. Ask the admin to open <b>Admin &rsaquo; Users &rsaquo; Reset PIN</b> and give you a new one. If you are the admin, run <b>python server2.py --reset-pin</b> on the server.</div></div></html>

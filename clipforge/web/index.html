@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ClipForge</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b8cff'/%3E%3Cpath d='M9 9l14 7-14 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><span class="logo"></span><b>ClipForge</b></div>
+    <button class="btn ghost" id="btnProjects" title="Projects and exports"><span data-i="folder"></span><span class="hide-sm">Projects</span></button>
+    <input id="projName" class="projname" spellcheck="false" aria-label="Project name">
+    <span id="saveState" class="savestate">Saved</span>
+    <span class="grow"></span>
+    <button class="btn icon" id="btnUndo" title="Undo (Ctrl+Z)"><span data-i="undo"></span></button>
+    <button class="btn icon" id="btnRedo" title="Redo (Ctrl+Shift+Z)"><span data-i="redo"></span></button>
+    <button class="btn cta" id="btnExport"><span data-i="download"></span>Export</button>
+  </header>
+
+  <aside class="panel left" id="left">
+    <nav class="tabs" id="leftTabs">
+      <button data-tab="media" class="on">Media</button>
+      <button data-tab="text">Text</button>
+      <button data-tab="filters">Filters</button>
+      <button data-tab="web">Web</button>
+    </nav>
+    <div class="pane on" id="pane-media"></div>
+    <div class="pane" id="pane-text"></div>
+    <div class="pane" id="pane-filters"></div>
+    <div class="pane" id="pane-web"></div>
+  </aside>
+
+  <section class="stage">
+    <div class="viewport" id="viewport">
+      <canvas id="pv"></canvas>
+      <div class="pv-empty" id="pvEmpty">Add media to start — drop files anywhere, or use the Media tab.</div>
+    </div>
+    <div class="transport">
+      <span class="tc" id="tcNow">0:00.00</span>
+      <button class="btn icon" id="btnStart" title="Go to start (Home)"><span data-i="skipb"></span></button>
+      <button class="btn play" id="btnPlay" title="Play / pause (Space)"><span data-i="play"></span></button>
+      <button class="btn icon" id="btnEnd" title="Go to end (End)"><span data-i="skipf"></span></button>
+      <span class="tc dim" id="tcDur">0:00.00</span>
+    </div>
+  </section>
+
+  <aside class="panel right" id="right"><div class="inspector" id="inspector"></div></aside>
+
+  <section class="timeline" id="timeline">
+    <div class="tl-bar">
+      <button class="btn" id="btnSplit" title="Split at playhead (S)"><span data-i="scissors"></span>Split</button>
+      <button class="btn" id="btnDup" title="Duplicate (Ctrl+D)"><span data-i="copy"></span><span class="hide-sm">Duplicate</span></button>
+      <button class="btn" id="btnDel" title="Delete (Del) — Shift+Del closes the gap"><span data-i="trash"></span><span class="hide-sm">Delete</span></button>
+      <label class="snap" title="Snap to clip edges and the playhead"><input type="checkbox" id="snapOn" checked>Snap</label>
+      <span class="grow"></span>
+      <span class="dim hide-sm">Zoom</span>
+      <input type="range" id="zoom" min="10" max="400" value="80" aria-label="Timeline zoom">
+      <button class="btn" id="btnFit">Fit</button>
+    </div>
+    <div class="tl-wrap">
+      <div class="tl-labels" id="tlLabels"></div>
+      <div class="tl-scroll" id="tlScroll">
+        <div class="tl-inner" id="tlInner">
+          <div class="ruler" id="ruler"></div>
+          <div id="rows"></div>
+          <div class="playhead" id="playhead"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="mnav">
+    <button data-sheet="left"><span data-i="film"></span>Media</button>
+    <button data-sheet="stage"><span data-i="play"></span>Preview</button>
+    <button data-sheet="right"><span data-i="sliders"></span>Edit</button>
+  </nav>
+</div>
+
+<div id="drop" class="drop"><div>Drop to add to your library</div></div>
+<div id="modalRoot"></div>
+<div id="tray" class="tray"></div>
+<div id="toasts" class="toasts"></div>
+<input type="file" id="fileInput" multiple hidden accept="video/*,image/*,audio/*,.mkv,.heic,.avif,.flac,.opus">
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "_help": "Edit freely. risk = safe | caution | protected. Order of checks: brand_overrides > categories > your own rules (user_rules.json) > protected_prefixes/exact > launcher hints > unknown.",
+
+  "brand_groups": {
+    "transsion": ["tecno", "infinix", "itel", "transsion"]
+  },
+
+  "brand_overrides": {
+    "transsion": {
+      "com.sh.smart.caller": {
+        "risk": "protected",
+        "note": "On HiOS this IS the phone dialer / default calling app, not just caller-ID. Removing it broke calling on a Tecno KM5."
+      }
+    }
+  },
+
+  "protected_exact": ["android"],
+
+  "protected_prefixes": [
+    "com.android.",
+    "android.",
+    "com.google.android.gms",
+    "com.google.android.gsf",
+    "com.google.android.packageinstaller",
+    "com.google.android.permissioncontroller",
+    "com.google.android.inputmethod",
+    "com.mediatek.",
+    "com.qualcomm.",
+    "com.qti."
+  ],
+
+  "protected_hints": ["launcher"],
+
+  "categories": {
+    "AI / Assistant bloat": {
+      "com.transsion.ella": {"risk": "safe", "note": "Voice assistant onboarding shell (real pkg is aivoiceassistant)"},
+      "com.transsion.aivoiceassistant": {"risk": "safe", "note": "Ella voice assistant - actual app package"},
+      "com.transsion.aisupportercore": {"risk": "safe", "note": "Backend companion to the voice assistant"},
+      "com.transsion.aiwriting": {"risk": "safe", "note": "AI writing assistant"},
+      "com.transsion.aiassistantlifestyle": {"risk": "safe", "note": "'Life' AI lifestyle app"},
+      "com.transsion.kolun.aiservice": {"risk": "caution", "note": "Core AI service - some phone features may depend on it"},
+      "com.transsion.aicore.main": {"risk": "caution", "note": "AI core model manager"},
+      "com.transsion.aicore.llm": {"risk": "caution", "note": "On-device LLM component"},
+      "com.transsion.aicore.ocr": {"risk": "caution", "note": "OCR engine - may be used by camera/gallery text scan"},
+      "com.transsion.aicore.cv": {"risk": "caution", "note": "Computer vision core"}
+    },
+
+    "Ad-driven app stores / installers": {
+      "com.transsnet.store": {"risk": "safe", "note": "Palm Store - pushes ads/installs from apps like MovieBox. Removing can break in-app 'Install' buttons that hardcode this package."},
+      "tech.palm.id": {"risk": "caution", "note": "Palm ID - account/auth service tied to Palm Store"},
+      "com.facebook.appmanager": {"risk": "safe", "note": "Facebook App Manager - pre-installed Facebook updater stub"}
+    },
+
+    "Fake VPN / proxy bloat": {
+      "secure.unblock.unlimited.proxy.snap.hotspot.shield": {"risk": "safe", "note": "Bundled free VPN, generally untrustworthy, redundant if you use a real VPN"}
+    },
+
+    "Caller-ID / contact-harvesting": {
+      "com.sh.smart.caller": {"risk": "caution", "note": "WARNING: on some HiOS builds this IS the phone dialer app. On Transsion phones the device rule makes it PROTECTED."}
+    },
+
+    "'Booster' / cleaner nagware": {
+      "com.transsion.phonemaster": {"risk": "safe", "note": "Fake cleaner/booster, mostly ads and bogus junk-file warnings"},
+      "com.transsion.batterylab": {"risk": "safe", "note": "Battery 'optimizer' nagware"},
+      "com.transsion.spacesaversdk": {"risk": "safe", "note": "Storage 'optimizer' nagware"}
+    },
+
+    "Telemetry / tracking": {
+      "com.transsion.uxdetector": {"risk": "safe", "note": "Usage/UX telemetry tracker"},
+      "com.transsion.statisticalsales": {"risk": "safe", "note": "Sales/usage statistics reporting"},
+      "com.idea.questionnaire": {"risk": "safe", "note": "Carrier survey/telemetry tool"}
+    },
+
+    "Redundant OEM duplicates": {
+      "com.gallery20": {"risk": "caution", "note": "AI Gallery - redundant only if you use Google Photos"},
+      "com.transsion.chromecustomization": {"risk": "safe", "note": "Chrome tweaker - pointless if you use another browser"},
+      "com.transsion.calculator": {"risk": "caution", "note": "OEM calculator - redundant if you use another"},
+      "com.transsion.deskclock": {"risk": "caution", "note": "OEM clock app - redundant if you use another (also your alarms!)"},
+      "com.transsion.notebook": {"risk": "caution", "note": "OEM notepad - redundant if you use another"},
+      "com.transsion.fmradio": {"risk": "caution", "note": "FM radio app, only useful if your phone has a radio chip you use"}
+    },
+
+    "Android extras (low value)": {
+      "com.android.egg": {"risk": "safe", "note": "Android Easter egg"},
+      "com.android.traceur": {"risk": "safe", "note": "System tracing UI for developers"},
+      "com.android.bips": {"risk": "caution", "note": "Built-in print service - only matters if you print from the phone"},
+      "com.android.printspooler": {"risk": "caution", "note": "Print spooler - only matters if you print from the phone"}
+    },
+
+    "Misc / app-locker / unclear": {
+      "com.xui.xhide": {"risk": "safe", "note": "App-hiding/locker utility, not something most people asked for"},
+      "com.hoffnung": {"risk": "caution", "note": "Unclear generic-named app - inspect before removing"},
+      "com.splendapps.checkmate": {"risk": "caution", "note": "Unclear third-party app - inspect before removing"}
+    },
+
+    "PROTECTED - never touch": {
+      "com.android.server.telecom": {"risk": "protected", "note": "Core call-handling framework"},
+      "com.android.providers.telephony": {"risk": "protected", "note": "SMS/MMS/cellular data provider"},
+      "com.android.phone": {"risk": "protected", "note": "Telephony service"},
+      "com.mediatek.engineermode": {"risk": "protected", "note": "Radio/modem engineering mode - can brick cellular"},
+      "com.google.android.gms": {"risk": "protected", "note": "Google Play Services - breaks most apps if removed"},
+      "com.google.android.gsf": {"risk": "protected", "note": "Google Services Framework"},
+      "com.android.vending": {"risk": "protected", "note": "Google Play Store"},
+      "com.transsion.hilauncher": {"risk": "protected", "note": "Your home screen launcher. 'Clear data' wipes your icon layout - don't."}
+    }
+  }
+}

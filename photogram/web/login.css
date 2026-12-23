@@ -1,0 +1,10 @@
+body{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b1e3d,#1a3a6b 50%,#102343)}
+.card{width:100%;max-width:410px;margin:20px;background:#fff;border-radius:22px;padding:40px 34px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:26px}.top strong{display:block;font-size:22px}
+.top span{font-size:11px;letter-spacing:1.4px;color:var(--muted)}
+h2{margin:0 0 6px;font-size:24px}p{color:var(--muted);margin:0 0 22px;font-size:14px}
+label{display:block;margin-bottom:16px;font-size:13px;font-weight:600;color:#566f92}label input{margin-top:6px}
+.btn{width:100%;padding:14px;font-size:16px}.pw{position:relative;display:block}.pw input{padding-right:48px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;padding:6px 9px;color:#566f92;line-height:1}
+.forgot{margin:16px 0 0;text-align:center;font-size:13px;color:var(--muted)}.forgot a{color:#2965bd;font-weight:700;cursor:pointer;text-decoration:underline}
+#fh{display:none;margin-top:8px;background:#f2f6ff;border-radius:10px;padding:12px;text-align:left;line-height:1.5}

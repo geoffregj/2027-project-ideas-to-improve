@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+*.zip
+*_config.json
+*.db
+*.sqlite*
+*.log
+*.jsonl
+cookies.txt
+.secret
+.invite
+.env
+adbtool_data/
+pc_inventory/
+data/

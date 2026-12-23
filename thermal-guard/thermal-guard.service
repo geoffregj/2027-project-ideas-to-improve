@@ -1,0 +1,10 @@
+[Unit]
+Description=CPU thermal watchdog
+
+[Service]
+ExecStart=/usr/bin/python3 -u /usr/local/bin/thermal_guard.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
