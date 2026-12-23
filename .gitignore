@@ -14,3 +14,9 @@ cookies.txt
 adbtool_data/
 pc_inventory/
 data/
+instagram_results.json
+unfollow_*.json
+dm_*.json
+self.json
+ig_*.json
+ig_*.csv

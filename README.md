@@ -12,6 +12,7 @@ A collection of my tools and projects that I want to improve in 2027.
 | [pc-inventory](pc-inventory/) | Report of everything installed on a machine | Linux Mint | Python 3.8+ |
 | [thermal-guard](thermal-guard/) | Powers off a PC that stays too hot | Linux | Python, root |
 | [ollama-skills](ollama-skills/) | Skills and helper scripts for local models | Linux | Ollama |
+| [instagram-tools](instagram-tools/) | Instagram account manager | Linux | Selenium, Chrome |
 
 ## Get it
 
