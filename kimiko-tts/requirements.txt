@@ -1,0 +1,2 @@
+kokoro
+numpy

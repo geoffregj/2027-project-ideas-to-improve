@@ -20,3 +20,9 @@ dm_*.json
 self.json
 ig_*.json
 ig_*.csv
+workspace/
+tts_cache/
+*.onnx
+*.onnx.json
+*.wav
+*.mp3
